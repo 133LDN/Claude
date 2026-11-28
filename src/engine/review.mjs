@@ -333,7 +333,8 @@ export function review({ text, type, ctx, draftPath = null, id = null, createdAt
   lists.slice(0, 2).forEach((f) => ded('writing_space', 'minor', f.text, 'C-015', 'A list of items with nothing said about any of them.', 'Durham selectors named list-like writing as a growing problem.'));
   if (isMain && counts.total <= 4000) {
     const unused = 4000 - counts.total;
-    const sev = unused >= 1600 ? 'major' : unused >= 1000 ? 'moderate' : unused >= 400 ? 'minor' : null;
+    // rubric: 'major' = a published criterion clearly not met. A quarter of the space empty clearly fails LSE's 'fully utilise the space'.
+    const sev = unused >= 1000 ? 'major' : unused >= 600 ? 'moderate' : unused >= 400 ? 'minor' : null;
     if (sev) ded('writing_space', sev, F[F.length - 1].text, 'C-029', `${unused} of 4000 characters unused. LSE says it expects applicants to fully use the space.`, unused >= 1000 ? 'A quarter or more of the space is empty: a selector sees less evidence than competitors give.' : 'Noticeable against LSE\'s stated expectation, not decisive.');
   }
   if (counts.total > 4000) ded('writing_space', 'major', F[F.length - 1].text, 'C-001', `${counts.total} characters: over the 4000 limit. UCAS will not accept it.`, 'Cannot be submitted as is.');

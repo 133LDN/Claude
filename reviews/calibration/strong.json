@@ -99,9 +99,9 @@
     "subject_balance": 10,
     "degree_fit": 10,
     "question_content": 10,
-    "writing_space": 8
+    "writing_space": 7
   },
-  "average": 9.67,
+  "average": 9.5,
   "criteria": [
     {
       "id": "academic_focus",
@@ -220,8 +220,8 @@
     {
       "id": "D1",
       "criterion": "writing_space",
-      "severity": "moderate",
-      "points": 2,
+      "severity": "major",
+      "points": 3,
       "quote": "Working weekends in a café showed me that the owner sets prices by habit rather than marginal cost, which made me more sceptical of textbook pricing models and more curious about behavioural economics.",
       "anchor": {
         "line": 8,
@@ -313,7 +313,7 @@
     },
     {
       "criterion": "writing_space",
-      "before": 8,
+      "before": 7,
       "too_high": {
         "answer": "no",
         "reasoning": "Score already reflects 1 sourced deduction(s); no further sourced problem found. Probe: 3 concrete-work sentence(s), 0 stock phrase(s), 0 connector(s), 0 list-like sentence(s), 2988/4000 characters, shortest answer 680."
@@ -323,7 +323,7 @@
         "reasoning": "Each of 1 deduction(s) quotes a distinct line against a confirmed tier 1 claim and none double-counts another criterion. Probe: 3 concrete-work sentence(s), 0 stock phrase(s), 0 connector(s), 0 list-like sentence(s), 2988/4000 characters, shortest answer 680."
       },
       "adjustments": [],
-      "after": 8
+      "after": 7
     }
   ],
   "strengths": [
@@ -384,7 +384,7 @@
   "issues": [
     {
       "id": "I-D1",
-      "importance": "medium",
+      "importance": "high",
       "kind": "deduction",
       "deduction_id": "D1",
       "criterion": "writing_space",
