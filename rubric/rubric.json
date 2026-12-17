@@ -80,7 +80,8 @@
           "C-023",
           "C-025",
           "C-007",
-          "C-008"
+          "C-008",
+          "C-035"
         ],
         "rule": "Touches the strands the named programmes teach: economic theory, quantitative methods, logic/argument, ethics or value, philosophy of economics/science. TODO choices are not assessed."
       },
@@ -104,7 +105,8 @@
           "C-012",
           "C-010",
           "C-032",
-          "C-031"
+          "C-031",
+          "C-035"
         ],
         "rule": "Q1 motivation and subject knowledge with no career plans; Q2 recent study, not grades; Q3 reflected activities; no repeated material. Placement between questions is never penalised (C-032); listing IB subjects wastes space (C-031)."
       },

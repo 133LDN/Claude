@@ -117,3 +117,6 @@ export const IB_SUBJECTS = /\b(?:History|English|Economics|Mathematics|Maths|Phy
 // Concrete work: the applicant did something specific (built, measured, estimated, wrote, tested ...).
 // Used to stop style deductions outweighing substance (C-034).
 export const CONCRETE = /\b(?:built|build|measured|tested|coded|programmed|designed|estimated|reproduced|calculated|derived|simulated|modelled|modeled|collected|surveyed|interviewed|analysed|analyzed|compared|tuned|prototyp|debugg|soldered|wrote (?:a|an|my|up)|ran (?:a|an|my)|my extended essay|my essay argued|completed an? (?:online )?course|problem sets?)\b/i;
+
+// Qualities LSE says it looks for in Philosophy and Economics applicants (C-035, lse-phil-econ 'Who attends').
+export const COURSE_TRAITS = /\b(?:self-motivat|motivat|work(?:ing)? hard|independent(?:ly)? think|logical reasoning|intellectual curiosity|read extensively|challenge conventional)/i;

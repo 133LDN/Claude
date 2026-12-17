@@ -547,6 +547,18 @@
       ],
       "use": "rubric",
       "note": "Basis for the substance-over-style cap in moderation: when a statement shows concrete work, style deductions (C-013, C-014, C-015, C-033) are capped. Added after a real outcome: an engineering statement with clear style faults but strong concrete work received Cambridge and Imperial offers (anecdotal, one case)."
+    },
+    {
+      "id": "C-035",
+      "text": "LSE Philosophy and Economics looks for students who demonstrate links between the two subjects, logical reasoning and independent thinking, intellectual curiosity, a willingness to read extensively and challenge conventional views, the ability to follow complex reasoning, and self-motivation and a willingness to work hard.",
+      "origin": "lse-phil-econ",
+      "origin_tier": 1,
+      "label": "confirmed",
+      "tier1_ids": [
+        "lse-phil-econ"
+      ],
+      "use": "rubric",
+      "note": "Added after the applicant pointed to the 'Who attends' list: a non-academic activity that evidences one of these qualities is relevant to the course. It still counts in the non-academic 20% of LSE's 80% rule (C-003)."
     }
   ]
 }

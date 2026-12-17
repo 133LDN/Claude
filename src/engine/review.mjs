@@ -315,7 +315,7 @@ export function review({ text, type, ctx, draftPath = null, id = null, createdAt
   // an activity named with nothing said about what it taught (UCAS: reflect on why it is useful)
   // only when the whole-answer C-012 deduction above has not already penalised this failure
   // one deduction per activity: only the first sentence of a run of consecutive activity sentences counts
-  if (!deductions.some((d) => d.claim_id === 'C-012')) F.filter((f, k) => f.extra && !(F[k - 1] && F[k - 1].extra && F[k - 1].q === f.q) && !f.learned && !f.reason && !(f.reflection && f.subject) && !f.critical && !F.slice(k + 1, k + 4).some((g) => g.para === f.para && g.academic && g.subject && (g.reflection || g.learned || g.reason || g.critical || g.phil))).slice(0, 2)
+  if (!deductions.some((d) => d.claim_id === 'C-012')) F.filter((f, k) => f.extra && !(F[k - 1] && F[k - 1].extra && F[k - 1].q === f.q) && !f.learned && !f.reason && !(f.reflection && f.subject) && !f.critical && !F.some((g) => g.para === f.para && L.COURSE_TRAITS.test(g.text)) && !F.slice(k + 1, k + 4).some((g) => g.para === f.para && g.academic && g.subject && (g.reflection || g.learned || g.reason || g.critical || g.phil))).slice(0, 2)
     .forEach((f) => ded('question_content', 'minor', f.text, 'C-012', 'Names an activity but says nothing specific about what it taught you or why it matters for the course.', 'Selectors cannot credit an activity they are only told about.'));
   // repetition across questions: identical 5-word sequences or the same aim restated
   const grams = {};
