@@ -13,6 +13,7 @@ Steps:
 
 1. **Save verbatim.** Write the draft above, exactly as pasted (no trimming, no fixes), to a scratch file. Then run
    `node src/cli/review.mjs --type main --input <scratch file>`. This copies it byte-for-byte to `drafts/` and writes `reviews/<id>.json`. If the headers are missing, ask the applicant to label the answers `Q1:`, `Q2:`, `Q3:`. Do not guess the split.
+1b. **Read every named choice's full course page** in `guidance/pages/` (not just the extracts) before judging the draft, and check it against everything there: entry requirements, preliminary reading, programme content, 'who attends' qualities. If a choice's course page is not in the store, fetch it through /refresh-guidance first.
 2. **Read the review JSON.** It holds char counts, checks, scores with quoted evidence and tier 1 ids, the moderation record, strengths, issues by importance, questions, and the change since the last draft.
 3. **Fact-check.** For each item in `fact_checks`, verify the claim about the text, author, study or idea with WebSearch/WebFetch. Never verify from memory. Record each one:
    `node src/cli/factcheck.mjs --review reviews/<id>.json --id F1 --verdict correct|incorrect|unclear --source <url> --note "<what the source says>"`.

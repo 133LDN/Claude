@@ -559,6 +559,29 @@
       ],
       "use": "rubric",
       "note": "Added after the applicant pointed to the 'Who attends' list: a non-academic activity that evidences one of these qualities is relevant to the course. It still counts in the non-academic 20% of LSE's 80% rule (C-003)."
+    },
+    {
+      "id": "C-036",
+      "text": "LSE Philosophy and Economics builds core mathematical methods and statistical tools, and requires Mathematics (HL in the IB offer).",
+      "origin": "lse-phil-econ",
+      "origin_tier": 1,
+      "label": "confirmed",
+      "tier1_ids": [
+        "lse-phil-econ",
+        "lse-phil-econ-structure"
+      ],
+      "use": "rubric"
+    },
+    {
+      "id": "C-037",
+      "text": "In Year 3 LSE Philosophy and Economics students analyse public policy from both philosophical and economic perspectives (fair distribution, individual rights).",
+      "origin": "lse-phil-econ",
+      "origin_tier": 1,
+      "label": "confirmed",
+      "tier1_ids": [
+        "lse-phil-econ"
+      ],
+      "use": "rubric"
     }
   ]
 }

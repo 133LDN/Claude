@@ -12,6 +12,7 @@ $ARGUMENTS
 Steps:
 
 1. **Save verbatim.** Write the draft above, exactly as pasted, to a scratch file. Then run `node src/cli/review.mjs --type durham --input <scratch file>`. This copies it to `drafts/` and writes `reviews/<id>.json`.
+1b. **Read every named choice's full course page** in `guidance/pages/` (not just the extracts) before judging the draft, and check it against everything there: entry requirements, preliminary reading, programme content, 'who attends' qualities. If a choice's course page is not in the store, fetch it through /refresh-guidance first.
 2. **Read the review JSON.** For Durham, criterion 3 is "Fit with Economics" (C-020, C-022, C-007). There is no published Durham percentage, so academic focus uses C-007/C-021, not the LSE 80% rule. "No career plans in Q1" is advisory only: no tier 1 source bans it for Durham.
 3. **Fact-check** every item in `fact_checks` with WebSearch/WebFetch, never from memory, and record each with `node src/cli/factcheck.mjs ...` and its source URL.
 4. **Do not change scores by hand**, except with a quoted line and a confirmed tier 1 claim.
