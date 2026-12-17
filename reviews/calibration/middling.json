@@ -98,13 +98,13 @@
   ],
   "scores": {
     "academic_focus": 8,
-    "critical_engagement": 6,
+    "critical_engagement": 7,
     "subject_balance": 7,
     "degree_fit": 10,
     "question_content": 6,
     "writing_space": 5
   },
-  "average": 7,
+  "average": 7.17,
   "criteria": [
     {
       "id": "academic_focus",
@@ -260,7 +260,7 @@
       },
       "extra_quotes": [
         "I have also been reading The Economist every week, which has helped me keep up with topics like inflation, interest rates and the cost of living crisis.",
-        "For my internal assessments I wrote commentaries on news articles about tariffs, subsidies and price controls, which helped me apply theory to real situations."
+        "I then read Thinking, Fast and Slow by Daniel Kahneman, which was about the two systems of thinking and how people make mistakes."
       ],
       "claim_id": "C-005",
       "tier1_id": "durham-ps",
@@ -274,28 +274,6 @@
     },
     {
       "id": "D3",
-      "criterion": "critical_engagement",
-      "severity": "minor",
-      "points": 1,
-      "quote": "I then read Thinking, Fast and Slow by Daniel Kahneman, which was about the two systems of thinking and how people make mistakes.",
-      "anchor": {
-        "line": 2,
-        "col": 300,
-        "length": 129,
-        "offset": 304
-      },
-      "extra_quotes": [],
-      "claim_id": "C-016",
-      "tier1_id": "durham-unsuccessful",
-      "tier1_ids": [
-        "durham-unsuccessful"
-      ],
-      "reason": "Names a reading but says nothing about what you learnt, doubted or concluded from it.",
-      "selector_care": "Durham says reading counts only when you say what you learnt.",
-      "source": "engine"
-    },
-    {
-      "id": "D4",
       "criterion": "subject_balance",
       "severity": "major",
       "points": 3,
@@ -321,7 +299,7 @@
       "source": "engine"
     },
     {
-      "id": "D5",
+      "id": "D4",
       "criterion": "question_content",
       "severity": "moderate",
       "points": 2,
@@ -343,7 +321,7 @@
       "source": "engine"
     },
     {
-      "id": "D6",
+      "id": "D5",
       "criterion": "question_content",
       "severity": "moderate",
       "points": 2,
@@ -365,7 +343,7 @@
       "source": "engine"
     },
     {
-      "id": "D7",
+      "id": "D6",
       "criterion": "writing_space",
       "severity": "minor",
       "points": 1,
@@ -389,7 +367,7 @@
       "source": "engine"
     },
     {
-      "id": "D8",
+      "id": "D7",
       "criterion": "writing_space",
       "severity": "minor",
       "points": 1,
@@ -413,7 +391,7 @@
       "source": "engine"
     },
     {
-      "id": "D9",
+      "id": "D8",
       "criterion": "writing_space",
       "severity": "major",
       "points": 3,
@@ -452,17 +430,17 @@
     },
     {
       "criterion": "critical_engagement",
-      "before": 6,
+      "before": 7,
       "too_high": {
         "answer": "no",
-        "reasoning": "Score already reflects 2 sourced deduction(s); no further sourced problem found. Probe: 1 evaluative sentence(s) (philosophy 1, economics 1); 1 named reading(s) with nothing learned; own position stated: yes."
+        "reasoning": "Score already reflects 1 sourced deduction(s); no further sourced problem found. Probe: 1 evaluative sentence(s) (philosophy 1, economics 1); 0 named reading(s) with nothing learned; own position stated: yes."
       },
       "too_low": {
         "answer": "no",
-        "reasoning": "Each of 2 deduction(s) quotes a distinct line against a confirmed tier 1 claim and none double-counts another criterion. Probe: 1 evaluative sentence(s) (philosophy 1, economics 1); 1 named reading(s) with nothing learned; own position stated: yes."
+        "reasoning": "Each of 1 deduction(s) quotes a distinct line against a confirmed tier 1 claim and none double-counts another criterion. Probe: 1 evaluative sentence(s) (philosophy 1, economics 1); 0 named reading(s) with nothing learned; own position stated: yes."
       },
       "adjustments": [],
-      "after": 6
+      "after": 7
     },
     {
       "criterion": "subject_balance",
@@ -572,10 +550,10 @@
       }
     },
     {
-      "id": "I-D4",
+      "id": "I-D3",
       "importance": "high",
       "kind": "deduction",
-      "deduction_id": "D4",
+      "deduction_id": "D3",
       "criterion": "subject_balance",
       "title": "Philosophy gets about 29% as much space as the other subject.",
       "detail": "LSE: a statement weighted to one side is \"significantly less competitive\".",
@@ -597,10 +575,10 @@
       "example": null
     },
     {
-      "id": "I-D9",
+      "id": "I-D8",
       "importance": "high",
       "kind": "deduction",
-      "deduction_id": "D9",
+      "deduction_id": "D8",
       "criterion": "writing_space",
       "title": "1794 of 4000 characters unused. LSE says it expects applicants to fully use the space.",
       "detail": "A quarter or more of the space is empty: a selector sees less evidence than competitors give.",
@@ -646,10 +624,10 @@
       "example": null
     },
     {
-      "id": "I-D5",
+      "id": "I-D4",
       "importance": "medium",
       "kind": "deduction",
-      "deduction_id": "D5",
+      "deduction_id": "D4",
       "criterion": "question_content",
       "title": "Restates grades or predictions; selectors already see these elsewhere.",
       "detail": "Wastes space UCAS explicitly says not to spend.",
@@ -670,10 +648,10 @@
       "example": null
     },
     {
-      "id": "I-D6",
+      "id": "I-D5",
       "importance": "medium",
       "kind": "deduction",
-      "deduction_id": "D6",
+      "deduction_id": "D5",
       "criterion": "question_content",
       "title": "Q3 lists activities without reflecting on why any of them is useful for the course.",
       "detail": "UCAS asks for reflection, not a list; Durham notes list-like statements as a concern.",
@@ -698,38 +676,10 @@
       }
     },
     {
-      "id": "I-D3",
+      "id": "I-D6",
       "importance": "low",
       "kind": "deduction",
-      "deduction_id": "D3",
-      "criterion": "critical_engagement",
-      "title": "Names a reading but says nothing about what you learnt, doubted or concluded from it.",
-      "detail": "Durham says reading counts only when you say what you learnt.",
-      "quote": "I then read Thinking, Fast and Slow by Daniel Kahneman, which was about the two systems of thinking and how people make mistakes.",
-      "anchor": {
-        "line": 2,
-        "col": 300,
-        "length": 129,
-        "offset": 304
-      },
-      "claim_ids": [
-        "C-016"
-      ],
-      "tier1_ids": [
-        "durham-unsuccessful"
-      ],
-      "question": "What did this reading change in your thinking? Is there a claim in it you doubt?",
-      "example": {
-        "label": "not for use",
-        "topic": "architecture",
-        "text": "Reading Jacobs on city streets made me notice that the busiest pavements near my home are the ones with the most doorways."
-      }
-    },
-    {
-      "id": "I-D7",
-      "importance": "low",
-      "kind": "deduction",
-      "deduction_id": "D7",
+      "deduction_id": "D6",
       "criterion": "writing_space",
       "title": "A list of items with nothing said about any of them.",
       "detail": "Durham selectors named list-like writing as a growing problem.",
@@ -756,10 +706,10 @@
       }
     },
     {
-      "id": "I-D8",
+      "id": "I-D7",
       "importance": "low",
       "kind": "deduction",
-      "deduction_id": "D8",
+      "deduction_id": "D7",
       "criterion": "writing_space",
       "title": "A list of items with nothing said about any of them.",
       "detail": "Durham selectors named list-like writing as a growing problem.",
@@ -793,7 +743,6 @@
     "Which of the non-academic lines here tells a selector something about how you think about the subjects? If none, what would?",
     "What did you learn in that subject that your grade does not show?",
     "What did this activity change in how you think about the course?",
-    "What did this reading change in your thinking? Is there a claim in it you doubt?",
     "Which one item on this list matters most, and why?"
   ],
   "fact_checks": [
@@ -875,7 +824,7 @@
   "sentence_stats": {
     "sentences": 17,
     "critical": 1,
-    "descriptive_reads": 1,
+    "descriptive_reads": 0,
     "bridges": 3
   },
   "change_since_last": {

@@ -12,7 +12,7 @@ const SEV = { minor: 1, moderate: 2, major: 3 };
 const STYLE_CLAIMS = new Set(['C-013', 'C-014', 'C-015', 'C-033']);
 
 // ---------- parsing ----------
-const HEADER = /^\s*(?:#+\s*)?(?:[*\-•]\s+)?(?:\*\*)?\s*(?:Q(?:uestion)?\s*([123])|([123])\s*[.)])\s*(?:\*\*)?\s*[:.\-–—]?\s*(.*)$/i;
+const HEADER = /^\s*(?:#+\s*)?(?:[*\-•]\s+)?(?:\*\*)?\s*(?:Q(?:uestion)?\s*([123])|([123])\s*[.):])\s*(?:\*\*)?\s*[:.\-–—]?\s*(.*)$/i;
 
 export function parseDraft(text) {
   const lines = text.split('\n');
@@ -142,15 +142,16 @@ export function review({ text, type, ctx, draftPath = null, id = null, createdAt
 
   const sents = [];
   for (const q of ['q1', 'q2', 'q3']) {
-    const ss = splitSentences(answers[q]);
-    ss.forEach((s, i) => sents.push({ s, q, i }));
+    let i = 0;
+    answers[q].split(/\n\s*\n/).forEach((para, p) => splitSentences(para).forEach((s) => sents.push({ s, q, i: i++, p })));
   }
-  const F = sents.map(({ s, q, i }, k) => features(s, q, i, sents));
+  const F = sents.map(({ s, q, i, p }, k) => Object.assign(features(s, q, i, sents), { para: `${q}:${p}` }));
   // a named reading is engaged with if it, or the next sentence in the same answer, is critical/learned
   F.forEach((f, k) => {
     const next = F[k + 1] && F[k + 1].q === f.q ? F[k + 1] : null;
     // engaged if this or the next sentence argues, says what was learned, or goes on to discuss/apply a named work or author
-    f.descriptiveRead = f.named && /\bread\b|\breading\b/i.test(f.text) && !f.critical && !f.learned && !(next && (next.critical || next.learned || next.named));
+    const restOfPara = F.slice(k + 1).filter((g) => g.para === f.para);
+    f.descriptiveRead = f.named && /\bread\b|\breading\b/i.test(f.text) && !f.critical && !f.learned && !restOfPara.some((g) => g.critical || g.learned || g.named || /\b(?:realis|realiz)e/i.test(g.text));
     f.bridge = L.BRIDGE.test(f.text) || (f.phil && f.econ);
     if (f.bridge) f.lead = 'both'; // philosophy-of-economics sentences belong to both subjects
   });
@@ -229,7 +230,11 @@ export function review({ text, type, ctx, draftPath = null, id = null, createdAt
     const anchor = desc[0] || motivation;
     if (crit.length === 0) {
       const unargued = F.filter((f) => f.subject && (/\b(?:realis|realiz)ed that\b|\bconclude[sd]? that\b/i.test(f.text) || f.objection));
-      if (unargued.length) {
+      // a conclusion drawn right after cited texts is evidence-based engagement, even if the rest is unargued
+      const evidenced = F.filter((f, k) => f.subject && (f.learned || /\b(?:realis|realiz)e/i.test(f.text)) && F.slice(Math.max(0, k - 3), k).some((g) => g.q === f.q && g.named));
+      if (unargued.length && evidenced.length) {
+        ded('critical_engagement', 'moderate', unargued[0].text, 'C-005', `You draw ${evidenced.length} conclusion(s) from texts you cite, but ${unargued.length} other claim(s) have no reason, evidence or objection.`, 'Selectors see engagement with evidence in places, but most claims are asserted, not argued.', unargued.slice(1, 3).map((f) => f.text));
+      } else if (unargued.length) {
         // claims without reasons are ONE failure: penalise it once, not as 'no views' plus 'no argument'
         ded('critical_engagement', 'major', unargued[0].text, 'C-005', `You make ${unargued.length} interpretive claim(s) but give a reason, evidence or objection for none of them.`, 'LSE and Durham ask why you think it; selectors see the claim but not how you reached it.', unargued.slice(1, 3).map((f) => f.text));
       } else {
@@ -310,7 +315,7 @@ export function review({ text, type, ctx, draftPath = null, id = null, createdAt
   // an activity named with nothing said about what it taught (UCAS: reflect on why it is useful)
   // only when the whole-answer C-012 deduction above has not already penalised this failure
   // one deduction per activity: only the first sentence of a run of consecutive activity sentences counts
-  if (!deductions.some((d) => d.claim_id === 'C-012')) F.filter((f, k) => f.extra && !(F[k - 1] && F[k - 1].extra && F[k - 1].q === f.q) && !f.learned && !f.reason && !(f.reflection && f.subject) && !f.critical).slice(0, 2)
+  if (!deductions.some((d) => d.claim_id === 'C-012')) F.filter((f, k) => f.extra && !(F[k - 1] && F[k - 1].extra && F[k - 1].q === f.q) && !f.learned && !f.reason && !(f.reflection && f.subject) && !f.critical && !F.slice(k + 1, k + 4).some((g) => g.para === f.para && g.academic && g.subject && (g.reflection || g.learned || g.reason || g.critical || g.phil))).slice(0, 2)
     .forEach((f) => ded('question_content', 'minor', f.text, 'C-012', 'Names an activity but says nothing specific about what it taught you or why it matters for the course.', 'Selectors cannot credit an activity they are only told about.'));
   // repetition across questions: identical 5-word sequences or the same aim restated
   const grams = {};

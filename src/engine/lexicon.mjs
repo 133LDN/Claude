@@ -23,7 +23,7 @@ export const ECON = w([
   'comparison group', 'optimis', 'optimiz', 'model', 'firm', 'consumption', 'policy', 'money', 'financ', 'bank',
   'recession', 'productivity', 'minimum wage', 'defection', 'rational choice', 'self-interest', 'selfish agents',
   'freakonomics', 'the economist', 'brexit', 'eu\\b', 'european union', 'referend', 'austerity', 'bailout', 'sovereign debt',
-  'aid\\b', 'nudge', 'choice theory', 'sunk.cost', 'government', 'moyo', 'dead aid', 'thaler', 'sunstein'
+  'aid\\b', 'nudge', 'choice theory', 'sunk.cost', 'government', 'moyo', 'dead aid', 'thaler', 'sunstein', 'sanction', 'commodit', 'poor economics', 'banerjee', 'duflo'
 ]);
 
 // Terms that sit across the two subjects (philosophy of economics).
@@ -56,7 +56,7 @@ export const CAREER = /\b(?:career|careers|profession(?:al)? (?:goal|path)|becom
 
 export const GRADES = /\b(?:predicted|grades?\b|\d{2} points|achieved (?:a )?(?:\d|top|high)|top grades|highest mark|high marks|a\*|mock exams?)/i;
 
-export const REFLECTION = /\b(?:taught me|showed me|made me|led me|learn(?:ed|t)|realis|realiz|convinced me|persuaded me|which (?:taught|made|showed|helped|means)|because|so that|i now|question whether|sceptical|skeptical|curious about)/i;
+export const REFLECTION = /\b(?:allowed me to (?:perceive|see|understand|question)|taught me|showed me|made me|led me|learn(?:ed|t)|realis|realiz|convinced me|persuaded me|which (?:taught|made|showed|helped|means)|because|so that|i now|question whether|sceptical|skeptical|curious about)/i;
 
 export const OWN_VIEW = /\b(?:i (?:now )?(?:think|believe|argue|argued|would argue|suspect|doubt|accepted|was not convinced|am not convinced|am unconvinced|disagree|agree|concluded|came to think)|my (?:view|essay argued|answer)|in my view|persuaded me|convinced me|unsettled me|made me (?:question|more sceptical|doubt)|i defended|my objection)/i;
 
@@ -109,7 +109,7 @@ export const STRANDS_DURHAM = {
 };
 
 export const WORK_CLAIM = /\b(?:argues?|argued|claims?|claimed|shows?|showed|proposes?|wrote|suggests?|according to|in (?:his|her|their) (?:book|essay|paper)|which (?:was about|argues|showed|claims))\b/i;
-export const NAMED_WORK_OR_AUTHOR = /(?:\b(?:Kierkegaard|Moyo|Thaler|Sunstein|Nietzsche|Hegel|Sartre|Camus|Wittgenstein|Locke|Hobbes|Rousseau|Madhavan)\b|\b[A-Z][a-z]+(?:’|')s [A-Z][a-zæøå]+|\b(?:[Hh]aving read|[Rr]eading|I read) [A-Z][a-z]+|"[^"]{3,80}"|\b(?:Friedman|Sen|Sandel|Rawls|Mill|Kant|Hume|Popper|Kahneman|Levitt|Dubner|Smith|Keynes|Piketty|Hayek|Marx|Nozick|Parfit|Singer|Nussbaum|Akerlof|Thaler|Arrow|Hausman)\b|\b[A-Z][a-z]+(?:,? [A-Z][a-z]+){1,4}\b by [A-Z])/;
+export const NAMED_WORK_OR_AUTHOR = /(?:\b(?:Dead Aid|Poor Economics)\b|\b(?:[Hh]aving read|[Rr]eading|I read) (?:both )?[A-Z][a-z]+|\b[A-Z][a-z]+ [A-Z][a-z]+ (?:says|asks|argues|claims|shows|suggests)\b|\b(?:Kierkegaard|Moyo|Thaler|Sunstein|Nietzsche|Hegel|Sartre|Camus|Wittgenstein|Locke|Hobbes|Rousseau|Madhavan)\b|\b[A-Z][a-z]+(?:’|')s [A-Z][a-zæøå]+|\b(?:[Hh]aving read|[Rr]eading|I read) [A-Z][a-z]+|"[^"]{3,80}"|\b(?:Friedman|Sen|Sandel|Rawls|Mill|Kant|Hume|Popper|Kahneman|Levitt|Dubner|Smith|Keynes|Piketty|Hayek|Marx|Nozick|Parfit|Singer|Nussbaum|Akerlof|Thaler|Arrow|Hausman)\b|\b[A-Z][a-z]+(?:,? [A-Z][a-z]+){1,4}\b by [A-Z])/;
 
 // Names of IB subjects; three or more in one sentence reads as a list of qualifications (C-031).
 export const IB_SUBJECTS = /\b(?:History|English|Economics|Mathematics|Maths|Physics|Chemistry|Biology|Philosophy|Geography|French|Spanish|German|Italian|Mandarin|Business(?: and Management)?|Psychology|Computer Science|Literature|Global Politics|Visual Arts|Music)\b/g;
