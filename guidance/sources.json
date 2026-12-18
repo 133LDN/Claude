@@ -221,6 +221,25 @@
       "page_snapshot": "guidance/pages/lse-phil-econ-structure.txt"
     },
     {
+      "id": "lse-tmua",
+      "tier": 1,
+      "required": false,
+      "status": "stored",
+      "fetch_method": "full_fetch",
+      "title": "Test of Mathematics for University Admission (TMUA), LSE",
+      "url": "https://www.lse.ac.uk/study-at-lse/undergraduate/prospective-students/how-to-apply/test-of-mathematics-for-university-admission-tmua",
+      "date_captured": "2026-12-18",
+      "governs": "Main statement (LSE): whether an admissions test also informs selection",
+      "notes": "Full page fetched. TMUA is mandatory for BSc Economics and BSc Econometrics and Mathematical Economics, and recommended for eight maths/data programmes. BSc Philosophy and Economics is on neither list, so LSE selects for it on qualifications, statement and reference with no admissions test.",
+      "extracts": [
+        "For these two programmes for September 2027 entry taking the TMUA is mandatory - all applicants are required to take the test.",
+        "BSc Economics",
+        "BSc Econometrics and Mathematical Economics",
+        "For these eight programmes for September 2027 entry taking the TMUA is recommended but not mandatory"
+      ],
+      "page_snapshot": "guidance/pages/lse-tmua.txt"
+    },
+    {
       "id": "durham-ps",
       "tier": 1,
       "required": true,
